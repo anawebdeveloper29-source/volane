@@ -1,0 +1,289 @@
+
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Volane — BMW · Mercedes · Audi</title>
+  <meta name="description" content="Catalog animat de volane BMW, Mercedes și Audi — informații, animații și comandă online" />
+  <meta name="author" content="Anamaria Busuioc" />
+  <style>
+    :root{
+      --bg:#0f0520;
+      --card:#1b1030;
+      --accent:#b04cff;
+      --muted:rgba(255,255,255,0.75);
+      --glass: rgba(255,255,255,0.03);
+      --success:#28c76f;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter, Arial, sans-serif;background:radial-gradient(1200px 600px at 10% 10%, rgba(176,76,255,0.08), transparent 10%), var(--bg);color:white}
+
+    /* top bar */
+    header{position:fixed;left:0;right:0;top:0;height:72px;display:flex;align-items:center;gap:18px;padding:12px 22px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);backdrop-filter: blur(6px);z-index:40}
+    header .logo{display:flex;gap:12px;align-items:center}
+    .logo .dot{width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#2575fc);display:flex;align-items:center;justify-content:center;font-weight:700}
+    header nav{margin-left:18px}
+    header nav a{color:var(--muted);text-decoration:none;margin-right:14px;font-weight:600}
+    header .cta{margin-left:auto}
+    .btn{display:inline-block;padding:10px 14px;border-radius:10px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;box-shadow:0 6px 18px rgba(176,76,255,0.14)}
+
+    /* hero */
+    .hero{max-width:1200px;margin:120px auto 30px;padding:40px;display:grid;grid-template-columns:1fr 420px;gap:30px}
+    .hero .intro{background:linear-gradient(180deg,var(--card), rgba(255,255,255,0.02));padding:28px;border-radius:16px;box-shadow:0 8px 40px rgba(0,0,0,0.6)}
+    .hero h1{font-size:28px;margin:0 0 8px;background:linear-gradient(45deg,#fff, #ffd6ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+    .hero p{color:var(--muted);line-height:1.5}
+    .specs{display:flex;gap:10px;margin-top:16px}
+    .spec{background:var(--glass);padding:10px 12px;border-radius:10px;font-weight:700}
+
+    /* showcase */
+    .showcase{max-width:1200px;margin:10px auto;padding:0 24px 80px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+    .card{background:linear-gradient(180deg,var(--card), rgba(255,255,255,0.02));padding:18px;border-radius:14px;position:relative;overflow:hidden;transition:transform .45s cubic-bezier(.2,.9,.25,1),box-shadow .3s}
+    .card:hover{transform:translateY(-8px);box-shadow:0 18px 50px rgba(16,10,30,0.6)}
+
+    /* steering wheel illustration */
+    .wheel-spot{height:160px;display:flex;align-items:center;justify-content:center}
+    .wheel{width:140px;height:140px;border-radius:50%;background:conic-gradient(#111 0 10%, rgba(255,255,255,0.02) 10% 100%);display:grid;place-items:center;border:6px solid rgba(255,255,255,0.06);box-shadow:inset 0 -10px 30px rgba(0,0,0,0.6),0 8px 30px rgba(0,0,0,0.6)}
+    .wheel::after{content:'';width:36px;height:36px;background:linear-gradient(180deg,#222,#111);border-radius:8px}
+
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;margin-top:8px}
+    .brand .name{font-size:18px}
+    .price{margin-left:auto;font-weight:900}
+
+    .card .desc{color:var(--muted);margin-top:10px;font-size:14px}
+
+    /* animated spark */
+    .spark{position:absolute;right:-40px;top:-40px;width:180px;height:180px;background:radial-gradient(circle at 30% 30%, rgba(176,76,255,0.12), transparent 20%);transform:rotate(30deg);pointer-events:none}
+
+    /* order btn */
+    .card .actions{display:flex;gap:10px;margin-top:16px}
+    .outline{padding:8px 12px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted);cursor:pointer}
+
+    /* modal */
+    .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.6);z-index:80}
+    .modal.open{display:flex}
+    .modal .panel{width:92%;max-width:680px;background:linear-gradient(180deg,#0f0720, #101020);padding:20px;border-radius:12px}
+    .panel h3{margin:0 0 8px}
+    .form-row{display:flex;gap:10px;margin-top:10px}
+    .form-row .field{flex:1}
+    input,select,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:white}
+    .small{font-size:13px;color:var(--muted);margin-top:6px}
+
+    /* order list */
+    .orders-badge{background:var(--accent);padding:6px 8px;border-radius:999px;color:#fff;font-weight:800;margin-left:10px}
+
+    /* footer */
+    footer{padding:40px 20px;text-align:center;color:var(--muted);opacity:0.95}
+
+    /* responsive */
+    @media (max-width:880px){
+      .hero{grid-template-columns:1fr;}
+      header nav{display:none}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo"><div class="dot">VW</div><div style="text-align:left"><div style="font-weight:800">Volane</div><div style="font-size:12px;color:var(--muted)">BMW · Mercedes · Audi</div></div></div>
+    <nav>
+      <a href="#catalog">Catalog</a>
+      <a href="#info">Informații</a>
+      <a href="#comanda">Comandă</a>
+    </nav>
+    <div class="cta"><a class="btn" href="#comanda" id="open-order">Comandă acum</a><span class="orders-badge" id="ordersCount">0</span></div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="intro">
+        <h1>Volane premium pentru BMW, Mercedes și Audi</h1>
+        <p>Catalog interactiv cu informații tehnice, animații care arată detalii ale volanului și posibilitatea plasării comenzii direct din site. Prototip client-side — integrare plată la cerere.</p>
+        <div class="specs">
+          <div class="spec">Livrare rapidă</div>
+          <div class="spec">Garanție 12 luni</div>
+          <div class="spec">Plată securizată</div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;align-items:flex-end">
+        <div style="background:var(--glass);padding:12px;border-radius:12px;text-align:right;width:100%">
+          <strong>Vizualizare 3 modele</strong>
+          <div class="small">Click pe un card pentru detalii și comandă</div>
+        </div>
+        <div style="background:linear-gradient(90deg, rgba(176,76,255,0.06), transparent);padding:12px;border-radius:12px;width:100%;text-align:right">
+          <div class="small">Înlocuiește imaginile cu fotografiile tale în folderul /img</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalog" class="showcase">
+      <div class="grid" id="products">
+        <!-- BMW -->
+        <article class="card" data-id="bmw" role="button" tabindex="0">
+          <div class="spark"></div>
+          <div class="wheel-spot">
+            <div class="wheel" aria-hidden="true"></div>
+          </div>
+          <div class="brand"><div class="name">BMW Sport Volan</div><div class="price">€320</div></div>
+          <div class="desc">Volan sport cu grip din piele perforată, cusături contrast, butoane compatibile OEM și hub plug-and-play.</div>
+          <div class="actions">
+            <button class="outline" onclick="openDetails('bmw')">Detalii</button>
+            <button class="btn" onclick="openOrder('BMW Sport Volan', 'bmw')">Comandă</button>
+          </div>
+        </article>
+
+        <!-- Mercedes -->
+        <article class="card" data-id="mercedes" role="button" tabindex="0">
+          <div class="spark"></div>
+          <div class="wheel-spot">
+            <div class="wheel" style="transform:scale(0.95) rotate(-6deg)" aria-hidden="true"></div>
+          </div>
+          <div class="brand"><div class="name">Mercedes AMG Volan</div><div class="price">€380</div></div>
+          <div class="desc">Design AMG, inserții din aluminiu, paddle shift ready și încălzire integrată opțională.</div>
+          <div class="actions">
+            <button class="outline" onclick="openDetails('mercedes')">Detalii</button>
+            <button class="btn" onclick="openOrder('Mercedes AMG Volan', 'mercedes')">Comandă</button>
+          </div>
+        </article>
+
+        <!-- Audi -->
+        <article class="card" data-id="audi" role="button" tabindex="0">
+          <div class="spark"></div>
+          <div class="wheel-spot">
+            <div class="wheel" style="transform:scale(1.05)" aria-hidden="true"></div>
+          </div>
+          <div class="brand"><div class="name">Audi RS Volan</div><div class="price">€350</div></div>
+          <div class="desc">Volan RS – profile ergonomic, alcantara pe laterale, compatibil cu airbag și controale audio.</div>
+          <div class="actions">
+            <button class="outline" onclick="openDetails('audi')">Detalii</button>
+            <button class="btn" onclick="openOrder('Audi RS Volan', 'audi')">Comandă</button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="info" style="max-width:900px;margin:0 auto;padding:0 24px 60px">
+      <div class="rules-list" style="border-radius:12px;padding:18px;background:rgba(255,255,255,0.02);">
+        <h2 style="color:var(--accent)">Informații tehnice & animații</h2>
+        <p class="small">Fiecare card are o animație subtilă la hover. În detalii găsești specificații și o animație demo (CSS) care arată rotația și profilele volanului.</p>
+
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:14px">
+          <div style="flex:1;min-width:220px;background:var(--glass);padding:12px;border-radius:10px">
+            <strong>Compatibilitate</strong>
+            <div class="small">Modelele vin cu huburi specifice; verifică compatibilitatea înainte de comandă.</div>
+          </div>
+          <div style="flex:1;min-width:220px;background:var(--glass);padding:12px;border-radius:10px">
+            <strong>Materiale</strong>
+            <div class="small">Piele, alcantara, inserții metalice sau carbon la cerere.</div>
+          </div>
+          <div style="flex:1;min-width:220px;background:var(--glass);padding:12px;border-radius:10px">
+            <strong>Garanție</strong>
+            <div class="small">12 luni garanție standard. Opțiune extinsă la cerere.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div style="max-width:1000px;margin:0 auto;padding:0 18px">
+      <div style="display:flex;justify-content:center;gap:12px;align-items:center">
+        <div class="small">© Volane — Catalog demo. Pentru integrare plată și logistică, solicită ofertă.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- modal order / details -->
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="panel" role="dialog" aria-modal="true">
+      <button onclick="closeModal()" style="float:right;background:transparent;border:none;color:var(--muted);font-weight:800">✕</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script>
+    // small demo data
+    const products = {
+      bmw:{id:'bmw',title:'BMW Sport Volan',price:320,desc:'Volan sport cu grip din piele perforată, cusături contrast, butoane compatibile OEM.'},
+      mercedes:{id:'mercedes',title:'Mercedes AMG Volan',price:380,desc:'Design AMG, inserții din aluminiu, paddle shift ready și încălzire integrată opțională.'},
+      audi:{id:'audi',title:'Audi RS Volan',price:350,desc:'Volan RS – profile ergonomic, alcantara pe laterale, compatibil cu airbag și controale audio.'}
+    };
+
+    // modal helpers
+    const modal = document.getElementById('modal');
+    const modalContent = document.getElementById('modalContent');
+
+    function openDetails(key){
+      const p = products[key];
+      modalContent.innerHTML = `\n        <h3>${p.title}</h3>\n        <p class="small">${p.desc}</p>\n        <div style=\"display:flex;gap:10px;align-items:center;margin-top:12px\">\n          <div style=\"width:160px;height:160px;border-radius:50%;background:conic-gradient(#111 0 12%, rgba(255,255,255,0.02) 12% 100%);display:grid;place-items:center;border:6px solid rgba(255,255,255,0.06)\"></div>\n          <div style=\"flex:1\">\n            <div><strong>Pret: €${p.price}</strong></div>\n            <div class=\"small\" style=\"margin-top:8px\">Specificații: material, compatibilitate, opțiuni de personalizare.</div>\n            <div style=\"margin-top:12px\">\n              <button class=\"btn\" onclick=\"openOrder('${p.title}','${p.id}')\">Comandă ${p.title}</button>\n            </div>\n          </div>\n        </div>\n        <hr style=\"margin:12px 0;border:none;border-top:1px solid rgba(255,255,255,0.04)\">\n        <div>\n          <strong>Demo animație</strong>\n          <div style=\"margin-top:10px;display:flex;gap:12px;align-items:center\">\n            <div id=\"rotDemo\" style=\"width:120px;height:120px;border-radius:50%;background:conic-gradient(#111 0 12%, rgba(255,255,255,0.02) 12% 100%);display:grid;place-items:center;transform-origin:center;\"></div>\n            <div class=\"small\">Folosește butonul play pentru rotație demo.</div>\n          </div>\n          <div style=\"margin-top:8px\"><button class=\"outline\" onclick=\"rotateDemo()\">Play animație</button></div>\n        </div>\n      `;
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden','false');
+    }
+
+    function closeModal(){
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden','true');
+      modalContent.innerHTML='';
+    }
+
+    function rotateDemo(){
+      const el = document.getElementById('rotDemo');
+      el.animate([{transform:'rotate(0deg)'},{transform:'rotate(360deg)'}],{duration:1200,iterations:1});
+    }
+
+    // order flow
+    function openOrder(title,id){
+      modalContent.innerHTML = `\n        <h3>Comandă — ${title}</h3>\n        <div class=\"small\">Completează detaliile de mai jos. Aceasta e o demonstrație client-side — integrare server/plată la cerere.</div>\n        <div style=\"margin-top:12px\">\n          <div class=\"form-row\">\n            <div class=\"field\"><label>Nume</label><input id=\"o_name\" placeholder=\"Numele tău\"></div>\n            <div class=\"field\"><label>Telefon</label><input id=\"o_tel\" placeholder=\"07xxxxxxxx\"></div>\n          </div>\n          <div style=\"margin-top:10px\"><label>Email</label><input id=\"o_email\" placeholder=\"email@exemplu.com\"></div>\n          <div style=\"margin-top:10px\"><label>Adresă</label><textarea id=\"o_addr\" rows=\"2\" placeholder=\"Strada, oraș, cod poștal\"></textarea></div>\n          <div class=\"form-row\" style=\"margin-top:10px\">\n            <div class=\"field\">\n              <label>Culoare/Material</label>\n              <select id=\"o_variant\">\n                <option>Piele neagră</option>\n                <option>Alcantara</option>\n                <option>Piele cusută</option>\n              </select>\n            </div>\n            <div class=\"field\">\n              <label>Cantitate</label>\n              <input id=\"o_qty\" type=\"number\" min=\"1\" value=\"1\">\n            </div>\n          </div>\n          <div style=\"margin-top:12px;display:flex;gap:10px;align-items:center\">\n            <button class=\"btn\" onclick=\"placeOrder('${id}')\">Trimite comanda</button>\n            <button class=\"outline\" onclick=\"closeModal()\">Renunță</button>\n          </div>\n        </div>\n      `;
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden','false');
+    }
+
+    function placeOrder(productId){
+      const name = document.getElementById('o_name').value.trim();
+      const tel = document.getElementById('o_tel').value.trim();
+      const email = document.getElementById('o_email').value.trim();
+      const addr = document.getElementById('o_addr').value.trim();
+      const qty = parseInt(document.getElementById('o_qty').value)||1;
+      const variant = document.getElementById('o_variant').value;
+
+      if(!name||!tel||!email){
+        alert('Completează nume, telefon și email.');
+        return;
+      }
+
+      const order = {id:Date.now(),productId, name, tel, email, addr, qty, variant, date:new Date().toISOString()};
+
+      // demo: stocăm comanda în localStorage
+      const all = JSON.parse(localStorage.getItem('demoOrders')||'[]');
+      all.push(order);
+      localStorage.setItem('demoOrders',JSON.stringify(all));
+      updateOrdersBadge();
+
+      modalContent.innerHTML = `<h3>Comandă trimisă</h3><p class=\"small\">Mulțumim, ${name}! Am înregistrat comanda ta. Într-un flow real, aici se va trimite un e-mail și se va integra o plată.</p><div style=\"margin-top:10px\"><button class=\"btn\" onclick=\"closeModal()\">OK</button></div>`;
+    }
+
+    function updateOrdersBadge(){
+      const all = JSON.parse(localStorage.getItem('demoOrders')||'[]');
+      document.getElementById('ordersCount').textContent = all.length;
+    }
+
+    // quick open order button
+    document.getElementById('open-order').addEventListener('click',function(e){e.preventDefault();openOrder('BMW Sport Volan','bmw')});
+
+    // keyboard accessibility for cards
+    document.querySelectorAll('.card').forEach(c=>{
+      c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ') openDetails(c.dataset.id)});
+      c.addEventListener('click',()=>openDetails(c.dataset.id));
+    });
+
+    // init
+    updateOrdersBadge();
+
+    // close modal on backdrop click
+    modal.addEventListener('click', (e)=>{ if(e.target===modal) closeModal(); });
+
+  </script>
+</body>
+</html>
